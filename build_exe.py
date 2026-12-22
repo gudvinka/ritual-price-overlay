@@ -97,6 +97,7 @@ def main(py: str) -> None:
             if f.is_file():
                 z.write(f, f.relative_to(app.parent))
     print(f"{zpath}  {zpath.stat().st_size / 2**20:.1f} МБ")
+    shutil.rmtree(WORK, ignore_errors=True)    # рабочие файлы PyInstaller (~200 МБ) — после сборки не нужны
 
 
 if __name__ == "__main__":
